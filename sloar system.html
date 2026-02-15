@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pure HTML/CSS Solar System</title>
+  <style>
+    :root {
+      --space: #040714;
+      --orbit: rgba(255, 255, 255, 0.16);
+      --text: #f2f7ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 30% 20%, #0f1f52 0%, transparent 30%),
+        radial-gradient(circle at 75% 70%, #2d0b44 0%, transparent 32%),
+        var(--space);
+      color: var(--text);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+    }
+
+    .stars,
+    .stars::before,
+    .stars::after {
+      content: "";
+      position: absolute;
+      inset: -50%;
+      background-image:
+        radial-gradient(2px 2px at 20% 30%, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(1.5px 1.5px at 65% 12%, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(1.5px 1.5px at 85% 82%, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(1px 1px at 42% 57%, rgba(255, 255, 255, 0.6), transparent),
+        radial-gradient(1.5px 1.5px at 12% 78%, rgba(255, 255, 255, 0.65), transparent);
+      background-size: 320px 320px;
+      animation: drift 180s linear infinite;
+      pointer-events: none;
+    }
+
+    .stars::before {
+      transform: rotate(20deg) scale(1.2);
+      opacity: 0.5;
+      animation-duration: 230s;
+    }
+
+    .stars::after {
+      transform: rotate(-16deg) scale(1.4);
+      opacity: 0.35;
+      animation-duration: 280s;
+    }
+
+    .scene {
+      position: relative;
+      width: min(92vmin, 900px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+    }
+
+    .sun {
+      width: 10vmin;
+      height: 10vmin;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff7be, #ffbb33 58%, #ff7f11 100%);
+      box-shadow:
+        0 0 45px rgba(255, 187, 51, 0.85),
+        0 0 90px rgba(255, 127, 17, 0.45);
+      z-index: 3;
+    }
+
+    .orbit {
+      position: absolute;
+      border: 1px solid var(--orbit);
+      border-radius: 50%;
+      display: grid;
+      place-items: start center;
+      animation: spin linear infinite;
+    }
+
+    .planet {
+      border-radius: 50%;
+      margin-top: -0.9vmin;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.15);
+    }
+
+    .mercury { width: 18%; height: 18%; animation-duration: 4s; }
+    .venus   { width: 28%; height: 28%; animation-duration: 7s; }
+    .earth   { width: 38%; height: 38%; animation-duration: 10s; }
+    .mars    { width: 48%; height: 48%; animation-duration: 14s; }
+    .jupiter { width: 60%; height: 60%; animation-duration: 20s; }
+    .saturn  { width: 72%; height: 72%; animation-duration: 25s; }
+    .uranus  { width: 84%; height: 84%; animation-duration: 31s; }
+    .neptune { width: 96%; height: 96%; animation-duration: 37s; }
+
+    .mercury .planet { width: 0.9vmin; height: 0.9vmin; background: #a8a8a8; }
+    .venus .planet   { width: 1.4vmin; height: 1.4vmin; background: #e9b872; }
+    .earth .planet   { width: 1.5vmin; height: 1.5vmin; background: linear-gradient(135deg, #4ca7ff 40%, #5dcb84 60%); }
+    .mars .planet    { width: 1.2vmin; height: 1.2vmin; background: #c14f2f; }
+    .jupiter .planet { width: 3.6vmin; height: 3.6vmin; background: linear-gradient(#d7b08a, #b68257); }
+    .saturn .planet  { width: 3vmin; height: 3vmin; background: #d8c08a; position: relative; }
+    .uranus .planet  { width: 2.2vmin; height: 2.2vmin; background: #9de8f2; }
+    .neptune .planet { width: 2.1vmin; height: 2.1vmin; background: #5a6fff; }
+
+    .saturn .planet::after {
+      content: "";
+      position: absolute;
+      inset: 35% -40%;
+      border: 1.5px solid rgba(255, 225, 165, 0.85);
+      border-radius: 50%;
+      transform: rotate(-22deg);
+    }
+
+    .label {
+      position: absolute;
+      font-size: clamp(0.55rem, 0.9vmin, 0.8rem);
+      color: rgba(242, 247, 255, 0.85);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+      white-space: nowrap;
+      transform: translateX(1.2vmin);
+      margin-top: 1.1vmin;
+    }
+
+    h1 {
+      position: absolute;
+      top: 3vmin;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      font-size: clamp(0.9rem, 1.8vmin, 1.4rem);
+      opacity: 0.9;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes drift {
+      to { transform: translate3d(8%, 7%, 0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <h1>Solar System (HTML + CSS)</h1>
+  <div class="scene" aria-label="Animated solar system model">
+    <div class="sun" aria-label="Sun"></div>
+
+    <div class="orbit mercury">
+      <div class="planet" aria-label="Mercury"></div><span class="label">Mercury</span>
+    </div>
+    <div class="orbit venus">
+      <div class="planet" aria-label="Venus"></div><span class="label">Venus</span>
+    </div>
+    <div class="orbit earth">
+      <div class="planet" aria-label="Earth"></div><span class="label">Earth</span>
+    </div>
+    <div class="orbit mars">
+      <div class="planet" aria-label="Mars"></div><span class="label">Mars</span>
+    </div>
+    <div class="orbit jupiter">
+      <div class="planet" aria-label="Jupiter"></div><span class="label">Jupiter</span>
+    </div>
+    <div class="orbit saturn">
+      <div class="planet" aria-label="Saturn"></div><span class="label">Saturn</span>
+    </div>
+    <div class="orbit uranus">
+      <div class="planet" aria-label="Uranus"></div><span class="label">Uranus</span>
+    </div>
+    <div class="orbit neptune">
+      <div class="planet" aria-label="Neptune"></div><span class="label">Neptune</span>
+    </div>
+  </div>
+</body>
+</html>
